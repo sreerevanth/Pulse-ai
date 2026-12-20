@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 import joblib
 import numpy as np
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,14 +13,14 @@ app.add_middleware(
 )
 model = joblib.load("cardiac_model.pkl")
 class PatientData(BaseModel):
-    age: int = Field(..., ge=1, le=120)
-    max_heart_rate: int = Field(..., ge=30, le=250)       # thalch
-    systolic_bp: int = Field(..., ge=50, le=300)          # trestbps
-    cholesterol: int = Field(..., ge=50, le=700)          # chol
-    fasting_sugar: int = Field(..., ge=0, le=1)           # fbs (0 or 1)
-    exercise_angina: int = Field(..., ge=0, le=1)         # exang (0 or 1)
-    height: float = Field(..., gt=0, le=300)              # cm
-    weight: float = Field(..., gt=0, le=500)              # kg
+    age: int
+    max_heart_rate: int      # thalch
+    systolic_bp: int         # trestbps
+    cholesterol: int         # chol
+    fasting_sugar: int       # fbs (0 or 1)
+    exercise_angina: int     # exang (0 or 1)
+    height: float
+    weight: float
 
 @app.post("/assess")
 def assess(data: PatientData):
