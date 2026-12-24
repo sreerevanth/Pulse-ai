@@ -59,6 +59,19 @@ pip install -r requirements.txt
 python app.py
 ```
 
+#### Backend Configuration
+
+- `APP_ENV`: `development` (default) or `production`. Selects the default CORS allow-list.
+- `CORS_ALLOWED_ORIGINS`: Optional comma-separated list of trusted frontend origins; overrides the environment defaults.
+
+#### Running Backend Tests
+
+```bash
+cd cardiac-risk-system/backend
+pip install -r requirements-dev.txt
+pytest
+```
+
 #### Frontend Setup
 ```bash
 cd cardiac-risk-system/frontend
